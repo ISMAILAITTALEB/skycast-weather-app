@@ -62,6 +62,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [updatedAt, setUpdatedAt] = useState(null);
   const [unit, setUnit] = useState(() => load('unit', 'C'));
+  const [theme, setTheme] = useState(() => load('theme', 'auto')); // auto | light | dark
   const [favorites, setFavorites] = useState(() => load('favorites', []));
   const [recents, setRecents] = useState(() => load('recents', []));
   const [chipTemps, setChipTemps] = useState({});
@@ -226,8 +227,13 @@ export default function App() {
     save('unit', next);
   };
 
+  const setThemeMode = (mode) => {
+    setTheme(mode);
+    save('theme', mode);
+  };
+
   const current = forecast?.current;
-  const isDay = current?.is_day ?? 1;
+  const isDay = theme === 'light' ? 1 : theme === 'dark' ? 0 : (current?.is_day ?? 1);
   const condition = current ? describeWeather(current.weather_code, isDay) : null;
 
   const hours = useMemo(() => {
@@ -327,6 +333,15 @@ export default function App() {
             <span className={unit === 'C' ? 'active' : ''}>°C</span>
             <span className={unit === 'F' ? 'active' : ''}>°F</span>
           </button>
+          <div className="theme-toggle" role="group" aria-label="Color mode">
+            <button type="button" className={theme === 'light' ? 'active' : ''} onClick={() => setThemeMode('light')} aria-label="Light mode" title="Light mode">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            </button>
+            <button type="button" className={theme === 'auto' ? 'active' : ''} onClick={() => setThemeMode('auto')} aria-label="Auto mode (follows day and night)" title="Auto — follows day/night">Auto</button>
+            <button type="button" className={theme === 'dark' ? 'active' : ''} onClick={() => setThemeMode('dark')} aria-label="Dark mode" title="Dark mode">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            </button>
+          </div>
         </div>
       </header>
 
