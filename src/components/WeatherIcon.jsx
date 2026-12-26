@@ -9,8 +9,8 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
     'aria-hidden': true,
   };
   const sun = (
-    <g stroke="#fbbf24" strokeWidth="3.4" strokeLinecap="round">
-      <circle cx="32" cy="32" r="11" fill="#fcd34d" stroke="none" />
+    <g stroke="#46548C" strokeWidth="3.4" strokeLinecap="round">
+      <circle cx="32" cy="32" r="11" fill="#E9DFC8" stroke="none" />
       {Array.from({ length: 8 }).map((_, i) => {
         const a = (i * Math.PI) / 4;
         const x1 = 32 + Math.cos(a) * 16;
@@ -21,14 +21,14 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
       })}
     </g>
   );
-  const cloud = (fill = '#e2e8f0') => (
+  const cloud = (fill = '#D9DEE9') => (
     <path
       d="M20 46h26a10 10 0 0 0 1.8-19.8A15 15 0 0 0 18.6 30 8.5 8.5 0 0 0 20 46Z"
       fill={fill}
     />
   );
   const drops = (ys = [52, 58]) => (
-    <g stroke="#60a5fa" strokeWidth="3.2" strokeLinecap="round">
+    <g stroke="#46548C" strokeWidth="3.2" strokeLinecap="round">
       {[24, 33, 42].map((x) =>
         ys.map((y) => <line key={`${x}-${y}`} x1={x} y1={y - 4} x2={x - 2} y2={y} />),
       )}
@@ -43,17 +43,17 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
         <svg {...common}>
           <path
             d="M44 40A17 17 0 1 1 24 18a13.5 13.5 0 0 0 20 22Z"
-            fill="#fde68a"
+            fill="#E9DFC8"
           />
-          <circle cx="47" cy="17" r="2.2" fill="#e0f2fe" />
-          <circle cx="53" cy="27" r="1.6" fill="#e0f2fe" />
+          <circle cx="47" cy="17" r="2.2" fill="#46548C" />
+          <circle cx="53" cy="27" r="1.6" fill="#46548C" />
         </svg>
       );
     case 'partly':
       return (
         <svg {...common}>
           <g transform="translate(-8,-10) scale(0.78)">{sun}</g>
-          {cloud('#f1f5f9')}
+          {cloud('#E7EAF1')}
         </svg>
       );
     case 'cloud':
@@ -61,17 +61,17 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
         <svg {...common}>
           <path
             d="M24 34h24a8 8 0 0 0 1.4-15.8A13 13 0 0 0 24.4 22 7 7 0 0 0 24 34Z"
-            fill="#cbd5e1"
+            fill="#C3CADB"
             opacity="0.75"
           />
-          {cloud('#f1f5f9')}
+          {cloud('#E7EAF1')}
         </svg>
       );
     case 'fog':
       return (
         <svg {...common}>
-          {cloud('#e2e8f0')}
-          <g stroke="#94a3b8" strokeWidth="3.2" strokeLinecap="round">
+          {cloud('#D9DEE9')}
+          <g stroke="#8A93A8" strokeWidth="3.2" strokeLinecap="round">
             <line x1="20" y1="53" x2="46" y2="53" />
             <line x1="24" y1="59" x2="42" y2="59" />
           </g>
@@ -87,7 +87,7 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
     case 'rain':
       return (
         <svg {...common}>
-          {cloud('#cbd5e1')}
+          {cloud('#C3CADB')}
           {drops([53, 60])}
         </svg>
       );
@@ -95,7 +95,7 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
       return (
         <svg {...common}>
           {cloud()}
-          <g fill="#bae6fd">
+          <g fill="#46548C">
             {[24, 33, 42].map((x) =>
               [53, 59].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.1" />),
             )}
@@ -105,8 +105,8 @@ export default function WeatherIcon({ kind, size = 40, className = '' }) {
     case 'storm':
       return (
         <svg {...common}>
-          {cloud('#94a3b8')}
-          <path d="M34 44 27 56h6l-3 8 10-13h-6l4-7Z" fill="#facc15" />
+          {cloud('#8A93A8')}
+          <path d="M34 44 27 56h6l-3 8 10-13h-6l4-7Z" fill="#46548C" />
         </svg>
       );
     default:

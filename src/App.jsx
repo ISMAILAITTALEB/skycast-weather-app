@@ -279,8 +279,8 @@ export default function App() {
             <WeatherIcon kind="partly" size={34} />
           </span>
           <div>
-            <strong>SkyCast</strong>
-            <small>Live weather, anywhere</small>
+            <strong>Sky<em>Cast</em></strong>
+            <small>The Weather Issue · Live, Anywhere</small>
           </div>
         </div>
 
@@ -329,6 +329,13 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          <span><em>Casablanca</em> — Rabat — <em>Marrakech</em> — Agadir — <em>Tangier</em> — Fes — <em>Chefchaouen</em> — Essaouira — Live from Open-Meteo —&nbsp;</span>
+          <span><em>Casablanca</em> — Rabat — <em>Marrakech</em> — Agadir — <em>Tangier</em> — Fes — <em>Chefchaouen</em> — Essaouira — Live from Open-Meteo —&nbsp;</span>
+        </div>
+      </div>
 
       <nav className="city-chips" aria-label="Moroccan cities">
         {MOROCCAN_CITIES.map((city) => {
@@ -388,6 +395,7 @@ export default function App() {
         {status === 'ready' && current && (
           <>
             <section className="card hero">
+              <p className="eyebrow"><b>01</b> Now — Live Conditions</p>
               <div className="hero-main">
                 <div>
                   <div className="hero-place">
@@ -399,7 +407,7 @@ export default function App() {
                       aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
                       title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
                     >
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill={isFavorite ? '#fbbf24' : 'none'} stroke="#fbbf24" strokeWidth="1.8" strokeLinejoin="round">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill={isFavorite ? '#1B2A6B' : 'none'} stroke="#1B2A6B" strokeWidth="1.8" strokeLinejoin="round">
                         <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z" />
                       </svg>
                     </button>
@@ -460,7 +468,7 @@ export default function App() {
             </section>
 
             <section className="card">
-              <h2 className="card-title">Next 24 hours</h2>
+              <h2 className="card-title"><b>02</b> Next 24 hours</h2>
               <HourlyChart hours={hours} formatTemp={convert} />
               <div className="hourly-icons">
                 {hours.filter((_, i) => i % 3 === 0).map((h) => (
@@ -472,7 +480,7 @@ export default function App() {
             </section>
 
             <section className="card">
-              <h2 className="card-title">7-day forecast</h2>
+              <h2 className="card-title"><b>03</b> 7-day forecast</h2>
               <div className="days">
                 {days.map((day, i) => {
                   const left = ((day.min - weekMin) / Math.max(weekMax - weekMin, 1)) * 100;
@@ -497,8 +505,8 @@ export default function App() {
             </section>
 
             {favorites.length > 0 && (
-              <section className="card">
-                <h2 className="card-title">Favorite cities</h2>
+              <section className="card fav-section">
+                <h2 className="card-title"><b>04</b> Favorite cities</h2>
                 <div className="fav-grid">
                   {favorites.map((fav) => {
                     const live = favTemps[fav.id];

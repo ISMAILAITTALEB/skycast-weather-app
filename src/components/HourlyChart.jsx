@@ -22,8 +22,8 @@ export default function HourlyChart({ hours, formatTemp }) {
       <svg className="hourly-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Hourly temperature chart">
         <defs>
           <linearGradient id="tempFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#5B74C9" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#5B74C9" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
@@ -37,18 +37,18 @@ export default function HourlyChart({ hours, formatTemp }) {
               width="14"
               height={(h.precip / 100) * 26}
               rx="3"
-              fill="#60a5fa"
+              fill="#8FA3E8"
               opacity="0.75"
             />
           ) : null,
         )}
 
         <path d={area} fill="url(#tempFill)" />
-        <path d={line} fill="none" stroke="#7dd3fc" strokeWidth="3" strokeLinecap="round" />
+        <path d={line} fill="none" stroke="#46548C" strokeWidth="3" strokeLinecap="round" />
 
         {hours.map((h, i) => (
           <g key={i}>
-            <circle cx={x(i)} cy={y(h.temp)} r={i === 0 ? 5 : 3.2} fill={i === 0 ? '#fbbf24' : '#e0f2fe'} />
+            <circle cx={x(i)} cy={y(h.temp)} r={i === 0 ? 5 : 3.2} fill={i === 0 ? '#111318' : '#F6F3EC'} stroke="#46548C" strokeWidth="1.6" />
             {(i % 3 === 0 || i === 0) && (
               <>
                 <text x={x(i)} y={y(h.temp) - 12} textAnchor="middle" className="chart-temp">
